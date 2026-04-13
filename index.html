@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RichBean - Cabanatuan City</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6F4E37;
+            --secondary: #A67B5B;
+            --accent: #ECB176;
+            --light: #FED8B1;
+            --bg: #FFF8E1;
+            --dark-text: #3E2723;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 248, 225, 0.92);
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 40px rgba(111,78,55,0.12);
+        }
+
+        body.dark-theme {
+            --bg: #1A120B;
+            --white: #2C1E12;
+            --card-bg: #2C1E12;
+            --dark-text: #F5EBE0;
+            --light: #3C2A21;
+            --nav-bg: rgba(26,18,11,0.95);
+            --shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            transition: background 0.4s, color 0.4s;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+       
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
+
+       
+        .btn {
+            display: inline-block;
+            padding: 13px 32px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(111,78,55,0.3);
+            color: var(--dark-text);
+        }
+
+        section { padding: 90px 10%; }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+            background: var(--nav-bg);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 2px 20px rgba(111,78,55,0.08);
+            transition: padding 0.3s, box-shadow 0.3s;
+        }
+        nav.scrolled {
+            padding: 10px 10%;
+            box-shadow: 0 4px 24px rgba(111,78,55,0.15);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+            text-decoration: none;
+        }
+        .logo img {
+            width: 100x;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            transition: transform 0.3s;
+        }
+        .logo:hover img { transform: rotate(10deg) scale(1.05); }
+
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 28px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 3px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-controls { display: flex; align-items: center; gap: 15px; }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--light);
+            transition: var(--transition);
+        }
+        .theme-toggle:hover { background: var(--accent); color: white; transform: rotate(20deg); }
+
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        .hamburger span {
+            width: 26px; height: 2px;
+            background: var(--dark-text);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+       
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 70px; left: 0;
+            width: 100%; background: var(--nav-bg);
+            backdrop-filter: blur(14px);
+            padding: 20px 10%;
+            z-index: 999;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-10px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        .mobile-nav.open {
+            display: flex;
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .mobile-nav a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light);
+        }
+
+       
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+                url('assets/coffee9.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: linear-gradient(transparent, var(--bg));
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        #home h1 {
+            font-size: 4.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            animation: heroFadeUp 1s ease both;
+        }
+        #home p {
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            max-width: 560px;
+            opacity: 0.9;
+            animation: heroFadeUp 1s ease 0.2s both;
+        }
+        .hero-btns {
+            display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;
+            animation: heroFadeUp 1s ease 0.4s both;
+        }
+        .btn-outline {
+            display: inline-block;
+            padding: 13px 32px;
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+        .btn-outline:hover { background: white; color: var(--primary); }
+
+       
+        .scroll-indicator {
+            position: absolute;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: white;
+            font-size: 1.4rem;
+            opacity: 0.7;
+        }
+
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+            font-size: 2.6rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+            margin: 10px auto 0;
+        }
+
+    
+        .about-container { display: flex; align-items: center; gap: 60px; }
+        .about-img {
+            flex: 1;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        .about-img::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 2px solid var(--accent);
+            border-radius: 28px;
+            z-index: -1;
+        }
+        .about-img img { width: 100%; display: block; transition: transform 0.6s; }
+        .about-img:hover img { transform: scale(1.03); }
+        .about-text { flex: 1; }
+        .about-text h2 { font-size: 2.2rem; margin-bottom: 20px; color: var(--primary); }
+        .about-text p { margin-bottom: 15px; opacity: 0.85; }
+        .about-text .btn { margin-top: 10px; }
+
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 26px;
+            border-radius: 50px;
+            border: 2px solid var(--secondary);
+            background: transparent;
+            color: var(--dark-text);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        .menu-panel { display: none; }
+        .menu-panel.active { display: block; }
+
+   
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 28px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 24px 18px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .card:hover::before { transform: scaleX(1); }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(111,78,55,0.18);
+        }
+        .card img:not(.employee-img) {
+            width: 100%;
+            max-width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            transition: transform 0.4s;
+        }
+        .card:hover img:not(.employee-img) { transform: scale(1.05); }
+        .card h3 { font-size: 1rem; margin-bottom: 6px; }
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        
+        .cart-badge {
+            position: absolute;
+            top: 12px; right: 12px;
+            background: var(--accent);
+            color: var(--dark-text);
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.2s;
+            transform: scale(0.8);
+        }
+        .card:hover .cart-badge { opacity: 1; transform: scale(1); }
+        .cart-badge:active { transform: scale(0.9); }
+
+  
+        #team { background: rgba(111, 78, 55, 0.04); }
+        .employee-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 14px;
+            border: 4px solid var(--accent);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover .employee-img {
+            transform: scale(1.08);
+            box-shadow: 0 0 0 6px rgba(236,177,118,0.25);
+        }
+        .employee-role {
+            color: var(--secondary);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .card > p:last-child { font-size: 0.85rem; opacity: 0.75; }
+
+     
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            display: block;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(111,78,55,0.5);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s;
+            color: white; font-size: 1.8rem;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+   
+        .lightbox {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .lightbox.open { opacity: 1; pointer-events: all; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 12px;
+            object-fit: contain;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+        .lightbox.open img { transform: scale(1); }
+        .lightbox-close {
+            position: absolute; top: 20px; right: 28px;
+            color: white; font-size: 2.2rem; cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .lightbox-close:hover { transform: rotate(90deg); }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            color: white; font-size: 2rem;
+            cursor: pointer; background: rgba(255,255,255,0.15);
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-nav:hover { background: rgba(255,255,255,0.3); }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+  
+        .contact-wrapper { display: flex; gap: 60px; align-items: flex-start; }
+        .contact-info { flex: 1; }
+        .contact-info h3 { font-size: 1.8rem; margin-bottom: 25px; }
+        .contact-detail {
+            display: flex; align-items: flex-start; gap: 15px;
+            margin-bottom: 20px;
+        }
+        .contact-icon {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+        .contact-detail p { font-size: 0.9rem; opacity: 0.85; margin-top: 2px; }
+        .contact-detail strong { font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+        .contact-form { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+        .form-row { display: flex; gap: 16px; }
+        .form-group { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--secondary); }
+        input, textarea, select {
+            padding: 14px 18px;
+            border: 1.5px solid var(--light);
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: var(--dark-text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            width: 100%;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(166,123,91,0.15);
+        }
+        textarea { resize: vertical; min-height: 130px; }
+
+        
+        .toast {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: var(--primary);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 9998;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 50px 10% 40px;
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .footer-tagline { opacity: 0.7; font-size: 0.9rem; margin-bottom: 30px; }
+        .footer-links {
+            display: flex; justify-content: center; gap: 30px;
+            margin-bottom: 30px; flex-wrap: wrap;
+        }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--accent); }
+        .socials { margin-bottom: 30px; font-size: 1.3rem; display: flex; justify-content: center; gap: 16px; }
+        .socials a {
+            color: white; text-decoration: none;
+            width: 42px; height: 42px;
+            border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.3);
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        .socials a:hover { background: var(--accent); border-color: var(--accent); color: var(--dark-text); transform: translateY(-3px); }
+        .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.15); margin-bottom: 20px; }
+        footer small { opacity: 0.55; font-size: 0.8rem; }
+
+
+        #back-to-top {
+            position: fixed; bottom: 30px; left: 30px;
+            background: var(--primary);
+            color: white;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            opacity: 0; pointer-events: none;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            font-size: 1rem;
+        }
+        #back-to-top.visible { opacity: 1; pointer-events: all; }
+        #back-to-top:hover { background: var(--accent); transform: translateY(-3px); }
+
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+
+        #preloader {
+            position: fixed; inset: 0;
+            background: var(--bg);
+            z-index: 99999;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 16px;
+            transition: opacity 0.5s;
+        }
+
+        #preloader.hidden { opacity: 0; pointer-events: none; }
+        .loader-ring {
+            width: 50px; height: 50px;
+            border: 4px solid var(--light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .loader-text { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.2rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 900px) {
+            .about-container { flex-direction: column; }
+            .contact-wrapper { flex-direction: column; }
+            .form-row { flex-direction: column; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            #home h1 { font-size: 2.8rem; }
+            section { padding: 70px 6%; }
+            .section-title { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            #home h1 { font-size: 2rem; }
+        }
+        
+        .cart-btn {
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--light);
+            transition: var(--transition);
+            position: relative;
+        }
+        .cart-btn:hover { background: var(--accent); color: white; }
+        .cart-count {
+            position: absolute;
+            top: -4px; right: -4px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 17px; height: 17px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid var(--bg);
+            transition: transform 0.2s;
+        }
+        .cart-count.bump { transform: scale(1.4); }
+
+        .cart-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 2000;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .cart-overlay.open { opacity: 1; pointer-events: all; }
+        .cart-drawer {
+            position: fixed;
+            top: 0; right: 0;
+            width: 360px; max-width: 95vw;
+            height: 100vh;
+            background: var(--card-bg);
+            z-index: 2001;
+            display: flex; flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.18);
+        }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--light);
+        }
+        .cart-header h3 { font-size: 1.1rem; color: var(--primary); }
+        .cart-close {
+            cursor: pointer; font-size: 1.2rem;
+            color: var(--dark-text); opacity: 0.5;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .cart-close:hover { opacity: 1; transform: rotate(90deg); }
+        .cart-items {
+            flex: 1; overflow-y: auto;
+            padding: 16px 24px;
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .cart-empty {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; height: 100%;
+            color: var(--dark-text); opacity: 0.5;
+            text-align: center; gap: 8px;
+        }
+        .cart-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 14px;
+            background: var(--bg);
+            border-radius: 14px;
+            transition: background 0.2s;
+        }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 2px; }
+        .cart-item-price { color: var(--primary); font-weight: 700; font-size: 0.88rem; }
+        .cart-item-qty {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .qty-btn {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: var(--light);
+            color: var(--dark-text);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .qty-btn:hover { background: var(--accent); color: white; }
+        .qty-num { font-weight: 700; font-size: 0.9rem; min-width: 18px; text-align: center; }
+        .cart-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--light);
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .cart-total {
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 700; font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .order-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 3000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+            padding: 20px;
+        }
+        .order-modal-overlay.open { opacity: 1; pointer-events: all; }
+        .order-modal {
+            background: var(--card-bg);
+            border-radius: 24px;
+            width: 100%; max-width: 480px;
+            max-height: 90vh; overflow-y: auto;
+            padding: 28px;
+            transform: scale(0.92);
+            transition: transform 0.3s;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+        }
+        .order-modal-overlay.open .order-modal { transform: scale(1); }
+        .order-modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px;
+        }
+        .order-modal-header h3 { font-size: 1.3rem; color: var(--primary); }
+        .order-summary {
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .order-summary-item {
+            display: flex; justify-content: space-between;
+            font-size: 0.88rem;
+        }
+        .order-summary-item span:first-child { color: var(--dark-text); opacity: 0.85; }
+        .order-summary-item span:last-child { font-weight: 600; color: var(--primary); }
+        .order-form { display: flex; flex-direction: column; gap: 14px; }
+        .order-total-confirm {
+            display: flex; justify-content: space-between;
+            font-weight: 700; font-size: 1.05rem;
+            padding: 12px 0;
+            border-top: 1px solid var(--light);
+            color: var(--primary);
+        }
+
+        .order-success-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 4000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+            padding: 20px;
+        }
+        .order-success-overlay.open { opacity: 1; pointer-events: all; }
+        .order-success-modal {
+            background: var(--card-bg);
+            border-radius: 24px;
+            width: 100%; max-width: 400px;
+            padding: 36px 28px;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+        .order-success-overlay.open .order-success-modal { transform: scale(1); }
+        .success-icon {
+            font-size: 3.5rem;
+            color: #4CAF50;
+            margin-bottom: 14px;
+            animation: successPop 0.5s ease both;
+        }
+        @keyframes successPop {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .order-success-modal h3 { font-size: 1.6rem; color: var(--primary); margin-bottom: 10px; }
+        .order-success-modal p { opacity: 0.8; margin-bottom: 16px; }
+        .success-order-list {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.88rem;
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .success-order-list-item {
+            display: flex; justify-content: space-between;
+        }
+        .success-order-list-item span:last-child { font-weight: 600; color: var(--primary); }
+        .success-divider {
+            border: none; border-top: 1px solid var(--light);
+            margin: 6px 0;
+        }
+    </style>
+</head>
+<body>
+
+   
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">RichBean</div>
+    </div>
+
+    
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+        <span class="lightbox-close" id="lightbox-close"><i class="fas fa-times"></i></span>
+        <span class="lightbox-nav lightbox-prev" id="lb-prev"><i class="fas fa-chevron-left"></i></span>
+        <img id="lightbox-img" src="" alt="Gallery Image">
+        <span class="lightbox-nav lightbox-next" id="lb-next"><i class="fas fa-chevron-right"></i></span>
+    </div>
+
+    
+    <div class="toast" id="toast"></div>
+
+    
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag" style="margin-right:8px;"></i>Your Order</h3>
+            <span class="cart-close" id="cart-close"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty" id="cart-empty">
+                <i class="fas fa-coffee" style="font-size:2.5rem;opacity:0.3;margin-bottom:12px;"></i>
+                <p>Your cart is empty.<br>Add something from the menu!</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display:none;">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">₱0</span>
+            </div>
+            <button class="btn" id="place-order-btn" style="width:100%;justify-content:center;">
+                Place Order <i class="fas fa-arrow-right" style="margin-left:8px;"></i>
+            </button>
+        </div>
+    </div>
+
+
+    <div class="order-modal-overlay" id="order-modal-overlay">
+        <div class="order-modal" id="order-modal">
+            <div class="order-modal-header">
+                <h3>Confirm Your Order</h3>
+                <span class="cart-close" id="order-modal-close"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="order-summary" id="order-summary"></div>
+            <div class="order-form">
+                <div class="form-group">
+                    <label for="order-name">Your Name</label>
+                    <input type="text" id="order-name" placeholder="e.g. Juan dela Cruz" required>
+                </div>
+                <div class="form-group">
+                    <label for="order-type">Order Type</label>
+                    <select id="order-type">
+                        <option value="dine-in">🪑 Dine In</option>
+                        <option value="takeout">🥡 Take Out</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="order-notes">Special Notes (optional)</label>
+                    <textarea id="order-notes" rows="2" placeholder="e.g. Less sugar, extra shot..."></textarea>
+                </div>
+                <div class="order-total-confirm">
+                    <span>Order Total</span>
+                    <span id="order-final-total">₱0</span>
+                </div>
+                <button class="btn" id="confirm-order-btn" style="width:100%;">
+                    Confirm Order <i class="fas fa-check" style="margin-left:8px;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="order-success-overlay" id="order-success-overlay">
+        <div class="order-success-modal">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h3>Order Placed!</h3>
+            <p id="success-message">Thank you! Your order is being prepared.</p>
+            <div id="success-order-list" class="success-order-list"></div>
+            <button class="btn" id="success-close-btn" style="margin-top:20px;">Back to Menu</button>
+        </div>
+    </div>
+
+
+    <div id="back-to-top" title="Back to top"><i class="fas fa-arrow-up"></i></div>
+
+
+    <nav id="navbar">
+        <a class="logo" href="#home">
+            <img src="assets/logos.jpg" alt="RichBean Logo">
+            RichBean
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-controls">
+            <div class="theme-toggle" id="theme-btn" title="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </div>
+            <div class="cart-btn" id="cart-btn" title="View Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#menu" class="mobile-link">Menu</a>
+        <a href="#team" class="mobile-link">Team</a>
+        <a href="#gallery" class="mobile-link">Gallery</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+
+    <header id="home">
+        <div class="hero-content">
+            <h1>Wake Up Your Senses</h1>
+         <p>Crafted beans, cozy corners, and the perfect pour. Experience the art of coffee at RichBean – Cabanatuan.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn">Explore Menu</a>
+                <a href="#about" class="btn-outline">Our Story</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+    </header>
+
+
+    <section id="about">
+        <div class="about-container">
+            <div class="about-img reveal-left">
+                <img src="assets/pos5.jpg" alt="Shop Interior">
+            </div>
+            <div class="about-text reveal-right">
+                <h2>Our Story</h2>
+                <p>Richbean Coffee was built through friendship, passion, and a shared dream. What started as a simple home-based coffee setup in Pampanga in 2024 became the foundation of something bigger—driven by dedication and the support of the people around them.</p>
+                <p>As the journey continued, the founders moved to Nueva Ecija, where they teamed up with close friends who became co-owners. Together, they turned their vision into a street coffee concept in Cabanatuan City—making quality coffee more accessible while keeping the experience warm and personal.</p>
+                <p>More than just a coffee shop, Richbean is built with love and connection. It's about creating a space filled with good vibes, shared moments, and the kind of happiness that comes from building something meaningful together.</p>
+                <a href="#contact" class="btn" style="margin-top:10px;">Visit Us</a>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="menu" class="reveal">
+        <h2 class="section-title">Our Menu</h2>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" data-tab="coffee">☕ Coffee</button>
+            <button class="tab-btn" data-tab="baked">🥐 Baked Goods & Rice Meal</button>
+        </div>
+
+
+        <div class="menu-panel active" id="tab-coffee">
+            <div class="grid-layout">
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee1.jpg" alt="Matcha Latte"><h3>Matcha Latte</h3><p class="price">₱88</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee2.png" alt="Spanish Latte"><h3>Spanish Latte</h3><p class="price">₱98</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee3.jpg" alt="Caramel Macchiato"><h3>Caramel Macchiato</h3><p class="price">₱108</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee4.jpg" alt="Biscoff Latte"><h3>Biscoff Latte</h3><p class="price">₱118</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee5.jpg" alt="Cappuccino"><h3>Cappuccino</h3><p class="price">₱108</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee6.jpg" alt="Sea Salt Latte"><h3>Sea Salt Latte</h3><p class="price">₱108</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee7.jpg" alt="Dark Mocha"><h3>Dark Mocha</h3><p class="price">₱108</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee8.jpg" alt="French Vanilla"><h3>French Vanilla</h3><p class="price">₱108</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee10.jpg" alt="Roasted Almond"><h3>Roasted Almond</h3><p class="price">₱108</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/coffee11.jpg" alt="Dirty Matcha"><h3>Dirty Matcha</h3><p class="price">₱108</p></div>
+            </div>
+        </div>
+
+
+        <div class="menu-panel" id="tab-baked">
+            <div class="grid-layout">
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked.jpg" alt="Overload Chicken Sandwich"><h3>Overload Chicken Sandwich</h3><p class="price">₱98</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked2.jpg" alt="Croffle Sandwich"><h3>Croffle Sandwich</h3><p class="price">₱88</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked3.jpg" alt="Biscoff Croffles"><h3>Biscoff Croffles</h3><p class="price">₱108</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked4.jpg" alt="Cheesy Hungarian Fries"><h3>Cheesy Hungarian Fries</h3><p class="price">₱118</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked5.jpg" alt="Korean Spam Overload"><h3>Korean Spam Overload</h3><p class="price">₱105</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked6.jpg" alt="Chicken Katsu"><h3>Chicken Katsu</h3><p class="price">₱138</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked7.jpg" alt="Kani Salad"><h3>Kani Salad</h3><p class="price">₱148</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked8.jpg" alt="Spam Musubi"><h3>Spam Musubi</h3><p class="price">₱118</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked9.jpg" alt="Shanghai Rolls"><h3>Shanghai Rolls</h3><p class="price">₱68</p></div>
+                <div class="card"><span class="cart-badge"><i class="fas fa-plus"></i></span><img src="assets/baked10.jpg" alt="Crispy Spam"><h3>Crispy Spam</h3><p class="price">₱68</p></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="team" class="reveal">
+        <h2 class="section-title">Our Team & Expert Baristas</h2>
+        <div class="grid-layout">
+            <div class="card">
+                <img src="assets/owner.jpg" alt="Jhon Paulo Marcelo" class="employee-img">
+                <h3>Jhon Paulo Marcelo</h3>
+                <p class="employee-role">Coffee Shop Manager</p>
+                <p>Oversees daily operations, handles hiring and training, manages inventory, ensures profitability, and maintains high customer service standards.</p>
+            </div>
+            <div class="card">
+                <img src="assets/owner2.jpg" alt="Jerico Diaño" class="employee-img">
+                <h3>Jerico Diaño</h3>
+                <p class="employee-role">Assistant Manager</p>
+                <p>Supports the manager in daily operations, handles employee scheduling, opens or closes the store, and resolves customer complaints.</p>
+            </div>
+            <div class="card">
+                <img src="assets/owner3.jpg" alt="Jamil Carabeo" class="employee-img">
+                <h3>Jamil Carabeo</h3>
+                <p class="employee-role">Lead Barista</p>
+                <p>Ensures high-quality coffee production, trains new staff on brewing techniques and latte art, calibrates equipment, and manages barista-related inventory.</p>
+            </div>
+            <div class="card">
+                <img src="assets/owner4.jpg" alt="John Paul Manalili" class="employee-img">
+                <h3>John Paul Manalili</h3>
+                <p class="employee-role">Barista</p>
+                <p>Prepares complex espresso-based beverages, brews coffee, steams milk to proper texture, maintains the espresso machine, and engages with customers.</p>
+            </div>
+            <div class="card">
+                <img src="assets/owner5.jpg" alt="Dave Axel Jose" class="employee-img">
+                <h3>Dave Axel Jose</h3>
+                <p class="employee-role">Cashier</p>
+                <p>Greets customers, takes orders via POS systems, handles payments, explains the menu, and manages cash inventory.</p>
+            </div>
+            <div class="card">
+                <img src="assets/owner6.jpg" alt="Art Daryl Domingo" class="employee-img">
+                <h3>Art Daryl Domingo</h3>
+                <p class="employee-role">Food / Support Staff</p>
+                <p>Prepares food items such as pastries, sandwiches, or salads, manages food inventory, and supports the baristas during busy periods.</p>
+            </div>
+            <div class="card">
+                <img src="assets/owner7.jpg" alt="Patrick Earhl Natividad" class="employee-img">
+                <h3>Patrick Earhl Natividad</h3>
+                <p class="employee-role">Maintenance & Cleanliness</p>
+                <p>Keeps the café clean, sanitizes equipment and tables, washes dishes, refills restock stations, and helps ensure the seating area is tidy.</p>
+            </div>
+            <div class="card">
+                <img src="assets/owner8.jpg" alt="Viel Andrey Cajucom" class="employee-img">
+                <h3>Viel Andrey Cajucom</h3>
+                <p class="employee-role">Marketing & Inventory Support</p>
+                <p>Manages social media presence to build brand awareness, takes photos of products, and assists with inventory stock counting and ordering.</p>
+            </div>
+            <div class="card">
+                <img src="assets/owner9.jpg" alt="Cristian Puyat" class="employee-img">
+                <h3>Cristian Puyat</h3>
+                <p class="employee-role">Shift Supervisor</p>
+                <p>Leads the team during specific shifts, ensuring operational flow, managing cash, and handling customer issues when the manager is not present.</p>
+        </div>
+        <div class="card">
+                <img src="assets/owner10.jpg" alt="Kurt Ley Robles" class="employee-img">
+                <h3>Kurt Ley Robles</h3>
+                <p class="employee-role">Quality Control</p>
+                <p>Assesses the quality of green and roasted beans to ensure they meet company standards before they are sold or served.</p>
+        </div>
+    </section>
+
+  
+    <section id="gallery" class="reveal">
+        <h2 class="section-title">The Vibe</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-index="0">
+                <img src="assets/pos1.jpg" alt="Gallery 1">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="1">
+                <img src="assets/pos2.jpg" alt="Gallery 2">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="2">
+                <img src="assets/pos3.jpg" alt="Gallery 3">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="assets/pos4.jpg" alt="Gallery 4">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="assets/pos6.jpg" alt="Gallery 4">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="assets/pos7.jpg" alt="Gallery 4">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="assets/pos8.jpg" alt="Gallery 4">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="assets/pos9.jpg" alt="Gallery 4">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="assets/pos10.jpg" alt="Gallery 4">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="assets/pos11.jpg" alt="Gallery 4">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact" class="reveal">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info reveal-left">
+                <h3>Get in Touch</h3>
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <strong>Location</strong>
+                        <p>Richbean, Sitio Pulo, Caalibangbangan, Cabanatuan City, Philippines 3100</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <strong>For Inquiry</strong>
+                        <p>FB : John Wilmar S. Cadano / 09687195214</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <strong>Hours</strong>
+                        <p>Mon – Sun: 5:00 PM – 12:00AM(MIDNIGHT)</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form reveal-right" id="contact-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="you@email.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message <i class="fas fa-paper-plane" style="margin-left:8px;"></i></button>
+            </form>
+        </div>
+    </section>
+
+  
+    <footer>
+        <div class="footer-logo">RichBean</div>
+        <p class="footer-tagline">Wake Up Your Senses – Cabanatuan City</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#team">Team</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="socials">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <hr class="footer-divider">
+        <small>&copy; 2026 RichBean – Cabanatuan. All Rights Reserved.</small>
+    </footer>
+
+    <script>
+        
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => preloader.classList.add('hidden'), 600);
+        });
+
+       
+        const themeBtn = document.getElementById('theme-btn');
+        const icon = themeBtn.querySelector('i');
+        const savedTheme = localStorage.getItem('richbean-theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            icon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
+            localStorage.setItem('richbean-theme', isDark ? 'dark' : 'light');
+        });
+
+        
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobile-nav');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                mobileNav.classList.remove('open');
+            });
+        });
+
+        
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        
+        const sections = document.querySelectorAll('section[id], header[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+                    });
+                }
+            });
+        }, { threshold: 0.4 });
+        sections.forEach(s => observer.observe(s));
+
+       
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+    
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+      
+        let cart = [];
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        }
+
+        function updateCartCount() {
+            const total = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-count');
+            badge.textContent = total;
+            badge.classList.add('bump');
+            setTimeout(() => badge.classList.remove('bump'), 200);
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            const empty = document.getElementById('cart-empty');
+            const footer = document.getElementById('cart-footer');
+            const totalEl = document.getElementById('cart-total-price');
+
+            container.innerHTML = '';
+            if (cart.length === 0) {
+                container.appendChild(empty);
+                empty.style.display = 'flex';
+                footer.style.display = 'none';
+                return;
+            }
+            footer.style.display = 'flex';
+            cart.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">₱${(item.price * item.qty).toLocaleString()}</div>
+                    </div>
+                    <div class="cart-item-qty">
+                        <button class="qty-btn" data-action="dec" data-index="${i}"><i class="fas fa-minus"></i></button>
+                        <span class="qty-num">${item.qty}</span>
+                        <button class="qty-btn" data-action="inc" data-index="${i}"><i class="fas fa-plus"></i></button>
+                    </div>`;
+                container.appendChild(div);
+            });
+            totalEl.textContent = '₱' + getCartTotal().toLocaleString();
+
+            container.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.dataset.index);
+                    if (btn.dataset.action === 'inc') {
+                        cart[idx].qty++;
+                    } else {
+                        cart[idx].qty--;
+                        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+                    }
+                    updateCartCount();
+                    renderCartItems();
+                });
+            });
+        }
+
+       
+        document.querySelectorAll('.cart-badge').forEach(badge => {
+            badge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = badge.closest('.card');
+                const name = card.querySelector('h3').textContent;
+                const priceText = card.querySelector('.price').textContent;
+                const price = parseInt(priceText.replace(/[^\d]/g, ''));
+                const existing = cart.find(i => i.name === name);
+                if (existing) {
+                    existing.qty++;
+                } else {
+                    cart.push({ name, price, qty: 1 });
+                }
+                updateCartCount();
+                showToast(`✔ ${name} added to your order!`);
+            });
+        });
+
+        
+        const cartBtn = document.getElementById('cart-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartClose = document.getElementById('cart-close');
+
+        function openCart() {
+            renderCartItems();
+            cartDrawer.classList.add('open');
+            cartOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCart() {
+            cartDrawer.classList.remove('open');
+            cartOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        cartBtn.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        
+        document.getElementById('place-order-btn').addEventListener('click', () => {
+            closeCart();
+            const summaryEl = document.getElementById('order-summary');
+            const finalTotal = document.getElementById('order-final-total');
+            summaryEl.innerHTML = cart.map(item =>
+                `<div class="order-summary-item">
+                    <span>${item.name} × ${item.qty}</span>
+                    <span>₱${(item.price * item.qty).toLocaleString()}</span>
+                </div>`
+            ).join('');
+            finalTotal.textContent = '₱' + getCartTotal().toLocaleString();
+            document.getElementById('order-modal-overlay').classList.add('open');
+        });
+
+        document.getElementById('order-modal-close').addEventListener('click', () => {
+            document.getElementById('order-modal-overlay').classList.remove('open');
+        });
+        document.getElementById('order-modal-overlay').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('order-modal-overlay'))
+                document.getElementById('order-modal-overlay').classList.remove('open');
+        });
+
+    
+        document.getElementById('confirm-order-btn').addEventListener('click', () => {
+            const name = document.getElementById('order-name').value.trim();
+            if (!name) { showToast('⚠ Please enter your name.'); return; }
+            const orderType = document.getElementById('order-type').value;
+            const typeLabel = orderType === 'dine-in' ? '🪑 Dine In' : '🥡 Take Out';
+
+            
+            const listEl = document.getElementById('success-order-list');
+            listEl.innerHTML = cart.map(item =>
+                `<div class="success-order-list-item">
+                    <span>${item.name} × ${item.qty}</span>
+                    <span>₱${(item.price * item.qty).toLocaleString()}</span>
+                </div>`
+            ).join('') +
+            `<hr class="success-divider">
+            <div class="success-order-list-item">
+                <span><strong>Total</strong></span>
+                <span>₱${getCartTotal().toLocaleString()}</span>
+            </div>`;
+
+            document.getElementById('success-message').textContent =
+                `Thank you, ${name}! Your ${typeLabel} order is being prepared. ☕`;
+
+            document.getElementById('order-modal-overlay').classList.remove('open');
+            document.getElementById('order-success-overlay').classList.add('open');
+
+           
+            cart = [];
+            updateCartCount();
+        });
+
+        document.getElementById('success-close-btn').addEventListener('click', () => {
+            document.getElementById('order-success-overlay').classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+      
+        const galleryImages = Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);
+        let currentLbIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+
+        function openLightbox(index) {
+            currentLbIndex = index;
+            lbImg.src = galleryImages[index];
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function lightboxNav(dir) {
+            currentLbIndex = (currentLbIndex + dir + galleryImages.length) % galleryImages.length;
+            lbImg.src = galleryImages[currentLbIndex];
+        }
+
+        document.querySelectorAll('.gallery-item').forEach((item, i) => {
+            item.addEventListener('click', () => openLightbox(i));
+        });
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lb-prev').addEventListener('click', () => lightboxNav(-1));
+        document.getElementById('lb-next').addEventListener('click', () => lightboxNav(1));
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', e => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lightboxNav(-1);
+            if (e.key === 'ArrowRight') lightboxNav(1);
+        });
+
+        
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !message) {
+                showToast('⚠ Please fill in all required fields.');
+                return;
+            }
+            showToast(`✔ Thank you, ${name}! We'll get back to you soon.`);
+            e.target.reset();
+        });
+
+      
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        function revealOnScroll() {
+            const wh = window.innerHeight;
+            revealEls.forEach(el => {
+                if (el.getBoundingClientRect().top < wh - 100) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+       
+        const backBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            backBtn.classList.toggle('visible', window.scrollY > 400);
+        });
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>
